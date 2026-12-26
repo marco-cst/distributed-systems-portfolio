@@ -1,0 +1,8 @@
+services:
+  bully:
+    build: .
+    image: practica-bully:latest
+    container_name: practica-bully
+    # El simulador usa un menú interactivo por consola (Scanner).
+    stdin_open: true
+    tty: true

@@ -1,0 +1,15 @@
+# Archivos compilados: se generan dentro de la imagen
+*.class
+
+# Documentación y configuración local
+README*
+*.md
+docker-compose*.yml
+.dockerignore
+Dockerfile
+
+# Ruido del sistema
+.git
+.gitignore
+*~
+.DS_Store

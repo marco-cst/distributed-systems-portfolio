@@ -5,14 +5,12 @@
 Acceder al proyecto:
 
 ```bash
-cd /home/marcou/Documents/SistemasDistribuidos/brockerMQTTdocker
+cd ape5/APE5
 ```
 
-Detener procesos anteriores, si existen:
-
-```bash
-kill $(cat logs/*.pid) 2>/dev/null || true
-```
+Los comandos parten de la raíz del repositorio. Para las demás terminales,
+sitúese también en `ape5/APE5`. Detenga únicamente los procesos de esta
+práctica que haya iniciado; no utilice PID antiguos de ejecuciones anteriores.
 
 Levantar Docker:
 
@@ -61,24 +59,16 @@ cat esquema_telemetria.json
 cat esquema_alerta.json
 ```
 
-Validar un mensaje de ejemplo:
-
-```bash
-.venv/bin/python -c "import json; from jsonschema import Draft202012Validator as V; V(json.load(open('esquema_telemetria.json'))).validate(json.load(open('capturas/fase2_esquema_ejemplo.json'))); print('Esquema de telemetria valido: OK')"
-```
-
-Revisar taxonomía de tópicos:
-
-```bash
-cat docs/taxonomia_topicos.md
-```
+La jerarquía de tópicos está definida en `config.py` y los mensajes publicados
+pueden observarse al ejecutar el emisor. Los archivos de capturas y taxonomía
+citados en versiones anteriores de esta guía no están presentes en esta copia.
 
 ## Fase 3. Emisor IoT y suscriptor SQLite
 
 ### Terminal 1 — Suscriptor
 
 ```bash
-cd /home/marcou/Documents/SistemasDistribuidos/brockerMQTTdocker
+cd ape5/APE5
 .venv/bin/python -u suscriptor_telemetria.py
 ```
 
@@ -87,7 +77,7 @@ Mantener abierta esta terminal.
 ### Terminal 2 — Emisor
 
 ```bash
-cd /home/marcou/Documents/SistemasDistribuidos/brockerMQTTdocker
+cd ape5/APE5
 .venv/bin/python -u emisor_vehiculo.py --iteraciones 1 --intervalo 2 --forzar-alerta
 ```
 
@@ -105,7 +95,7 @@ Consultar SQLite desde la Terminal 2:
 ### Terminal 3 — Adaptador
 
 ```bash
-cd /home/marcou/Documents/SistemasDistribuidos/brockerMQTTdocker
+cd ape5/APE5
 .venv/bin/python -u adaptador_puente.py
 ```
 
@@ -126,7 +116,7 @@ En **Exchanges** → `flota.alertas` → **Bindings**, comprobar que `alerta.#` 
 ### Terminal 4 — Procesador
 
 ```bash
-cd /home/marcou/Documents/SistemasDistribuidos/brockerMQTTdocker
+cd ape5/APE5
 .venv/bin/python -u procesador_alertas.py
 ```
 
@@ -151,7 +141,7 @@ Comprobar en RabbitMQ que la cola `flota.alertas.procesamiento` tenga `Ready: 0`
 ### Terminal 5 — Verificación general
 
 ```bash
-cd /home/marcou/Documents/SistemasDistribuidos/brockerMQTTdocker
+cd ape5/APE5
 .venv/bin/python verificar_sistema.py
 ```
 
@@ -208,10 +198,7 @@ Detener contenedores:
 docker compose down
 ```
 
-Si quedaron procesos en segundo plano:
-
-```bash
-kill $(cat logs/*.pid) 2>/dev/null || true
-```
+Si inició procesos en segundo plano, identifíquelos y detenga solo los que
+correspondan a esta demostración.
 
 > **Importante:** Mantener abiertos los servicios de las terminales 1, 3 y 4 hasta terminar la Fase 6.

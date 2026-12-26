@@ -1,0 +1,16 @@
+# Entornos y archivos locales; nunca publicar credenciales reales
+.venv/
+venv/
+.env
+!.env.example
+
+# Archivos generados por Python, Java, Node e IDE
+__pycache__/
+*.py[cod]
+*.class
+target/
+build/
+node_modules/
+.idea/
+*.pid
+*.db

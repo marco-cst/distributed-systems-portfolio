@@ -1,210 +1,75 @@
-# Monitoreo de flota logística con MQTT, SQLite y RabbitMQ
+# APE 05 · Telemetría de flota con MQTT y RabbitMQ
 
-Implementación de la práctica de Sistemas Distribuidos: capa IoT con Mosquitto,
-suscriptor con almacenamiento SQLite, puente MQTT → AMQP y procesador de
-alertas de cadena de frío.
+[← Actividad](../README.md) · [Informe](../APE5_C_Marco.pdf) · [Guía por fases](Guia_Ejecucion_MQTT_RabbitMQ.md)
 
-## Arquitectura
+## Flujo
 
-```
-┌─────────────────────┐        MQTT QoS 1        ┌──────────────────────┐
-│ emisor_vehiculo.py  │ ───────────────────────> │ Mosquitto (Docker)   │
-│ VH-001/002/003      │  flota/<region>/<vh>/... │ :1883 / :9001        │
-└─────────────────────┘                          └──────────┬───────────┘
-                                                            │
-                        ┌───────────────────────────────────┴──────────────────┐
-                        │                                                      │
-              ┌─────────▼──────────┐                              ┌────────────▼──────────┐
-              │ suscriptor_        │                              │ adaptador_puente.py   │
-              │ telemetria.py      │                              │ filtra temp > 5 °C    │
-              │ SQLite + alertas   │                              └────────────┬──────────┘
-              └────────────────────┘                                           │ AMQP
-                                                                               ▼
-                                                                    ┌─────────────────────┐
-                                                                    │ RabbitMQ (Docker)   │
-                                                                    │ flota.alertas       │
-                                                                    │ :5672 / :15672      │
-                                                                    └──────────┬──────────┘
-                                                                               │
-                                                                    ┌──────────▼──────────┐
-                                                                    │ procesador_alertas  │
-                                                                    │ SQLite + DLQ        │
-                                                                    └─────────────────────┘
+```text
+emisor ── MQTT ──> Mosquitto ──> suscriptor ──> SQLite
+                       │
+                       └──> puente ── AMQP ──> RabbitMQ ──> procesador ──> SQLite
 ```
 
-## Estructura del proyecto
+Los tópicos siguen `flota/<región>/<vehículo>/<sensor>`. El puente publica
+alertas de temperatura superiores a 5 °C; el procesador las valida y registra.
 
-| Archivo | Fase | Función |
-|---|---|---|
-| `docker-compose.yml` | 1 | Mosquitto + RabbitMQ con consola de administración. |
-| `mosquitto/config/mosquitto.conf` | 1 | Persistencia, MQTT y WebSockets. |
-| `esquema_telemetria.json` | 2 | Contrato JSON de telemetría. |
-| `esquema_alerta.json` | 2 | Contrato JSON de alertas. |
-| `docs/taxonomia_topicos.md` | 2 | Jerarquía de tópicos y topología RabbitMQ. |
-| `config.py` | 2 | Constantes compartidas, regiones y tópicos. |
-| `emisor_vehiculo.py` | 3 | Simulador de sensores con QoS 1. |
-| `simulador_sensores.py` | 3 | Alias compatible del emisor. |
-| `suscriptor_telemetria.py` | 3 | Suscriptor con SQLite y detección local. |
-| `adaptador_puente.py` | 4 | Puente MQTT → RabbitMQ. |
-| `procesador_alertas.py` | 5 | Consumidor de alertas y regla de negocio. |
-| `rabbit_topology.py` | 4-5 | Declaración de exchanges, colas y DLQ. |
-| `db.py` | 3-5 | Esquema y acceso a SQLite. |
-| `verificar_sistema.py` | 6 | Health check de Docker, MQTT, RabbitMQ y SQLite. |
-| `consultar_db.py` | 3-5 | Consulta rápida de las tablas SQLite. |
-| `capturas/` | 1-6 | Evidencias generadas durante la ejecución. |
-| `logs/` | 3-5 | Salida y PIDs de los servicios en segundo plano. |
+## Requisitos y preparación
 
-## Requisitos
+Se necesitan Python 3.10+, Docker y Docker Compose; los puertos 1883, 9001,
+5672 y 15672 deben estar libres. Si ya existe un servicio en alguno, coordine su
+uso o ajuste la configuración; no detenga procesos ajenos automáticamente.
 
-- Docker y Docker Compose.
-- Python 3.10+.
-- Puertos libres: `1883`, `9001`, `5672`, `15672`.
-
-## Preparación
+Desde la raíz del repositorio:
 
 ```bash
-cd /home/marcou/Documents/SistemasDistribuidos/brockerMQTTdocker
-
-# Si hay un Mosquitto local ocupando el 1883:
-sudo systemctl stop mosquitto
-
-# Entorno Python
+cd ape5/APE5
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-
-# Infraestructura
+.venv/bin/python -m pip install -r requirements.txt
 docker compose up -d
 docker compose ps
 ```
 
-RabbitMQ Management: <http://localhost:15672>  
-Usuario: `flota` · Contraseña: `flota123`
+RabbitMQ Management está en <http://localhost:15672> con las credenciales de
+prueba `flota` / `flota123` definidas en el Compose. Mosquitto permite acceso
+anónimo: use esta configuración únicamente en un entorno de laboratorio.
 
-## Fase 1: infraestructura
+## Ejecución
 
-```bash
-docker compose up -d
-docker compose ps
-docker compose logs --tail=30
-```
-
-Evidencia: `capturas/contenedores_activos.txt`.
-
-## Fase 2: contrato de datos y tópicos
-
-- Esquema: `esquema_telemetria.json` y `esquema_alerta.json`.
-- Taxonomía: `flota/<region>/<vehicle_id>/<sensor>`.
-- Regiones: `guayaquil`, `quito`, `cuenca`.
-- Vehículos: `VH-001`, `VH-002`, `VH-003`.
-
-Ejemplo:
+Desde `ape5/APE5`, abra una terminal por proceso y espere a que los tres
+primeros estén conectados antes de publicar:
 
 ```bash
-mosquitto_sub -h localhost -p 1883 -t 'flota/#' -v
-```
-
-Documentación completa: `docs/taxonomia_topicos.md`.
-
-## Fase 3: emisión y almacenamiento
-
-Terminal A — suscriptor con SQLite:
-
-```bash
+# Terminal 1: almacena las lecturas
 .venv/bin/python -u suscriptor_telemetria.py
 ```
 
-Terminal B — emisor:
-
 ```bash
-# Prueba controlada: 2 rondas, 2 s entre vehículos, fuerza una alerta
-.venv/bin/python -u emisor_vehiculo.py --iteraciones 2 --intervalo 2 --forzar-alerta
-
-# Ejecución continua (5 s entre vehículos por defecto)
-.venv/bin/python -u emisor_vehiculo.py
-```
-
-La base de datos se crea en `datos/flota.db` con las tablas `gps`,
-`temperatura`, `combustible`, `alertas` y `alertas_procesadas`.
-
-## Fase 4: puente MQTT → AMQP
-
-Terminal C:
-
-```bash
+# Terminal 2: MQTT → RabbitMQ
 .venv/bin/python -u adaptador_puente.py
 ```
 
-El puente se suscribe a `flota/+/+/temperatura`, valida el contrato y publica
-en el exchange `flota.alertas` solo las lecturas mayores a `5.0 °C`.
-
-## Fase 5: procesamiento de alertas
-
-Terminal D:
-
 ```bash
+# Terminal 3: consume y valida alertas
 .venv/bin/python -u procesador_alertas.py
 ```
 
-Consume `flota.alertas.procesamiento`, revalida la regla, guarda en
-`alertas_procesadas` y envía mensajes inválidos a `flota.alertas.fallidas`.
-
-## Fase 6: verificación
-
 ```bash
-.venv/bin/python verificar_sistema.py
-.venv/bin/python verificar_sistema.py --json
-```
-
-También se pueden inspeccionar las colas desde la consola web o con:
-
-```bash
-docker exec rabbitmq_broker rabbitmqctl list_queues name messages consumers
-```
-
-## Prueba integral
-
-Con los cuatro procesos anteriores activos, ejecutar:
-
-```bash
-.venv/bin/python -u emisor_vehiculo.py --iteraciones 2 --intervalo 2 --forzar-alerta
+# Terminal 4: una ronda de tres vehículos y una alerta garantizada
+.venv/bin/python -u emisor_vehiculo.py --iteraciones 1 --intervalo 2 --forzar-alerta
+.venv/bin/python consultar_db.py --tabla alertas_procesadas --limite 5
 .venv/bin/python verificar_sistema.py
 ```
 
-Consultas rápidas a SQLite con el script incluido:
+Deberían observarse lecturas de GPS, temperatura y combustible, además de una
+alerta procesada. La base predeterminada es `datos/flota.db` y conserva datos
+entre ejecuciones; `FLOTA_DB` permite seleccionar otra ruta si se define en
+**todos** los procesos. Las variables MQTT y RabbitMQ están en `config.py`.
 
-```bash
-.venv/bin/python consultar_db.py
-.venv/bin/python consultar_db.py --tabla temperatura --limite 3
-.venv/bin/python consultar_db.py --tabla alertas
-.venv/bin/python consultar_db.py --tabla alertas_procesadas
-```
+Para terminar, use `Ctrl+C` en las tres terminales y `docker compose down` en la
+carpeta del proyecto. No use `down -v` si desea conservar el volumen de RabbitMQ.
 
-También se puede usar el módulo `sqlite3` de Python 3.12+:
+## Verificación realizada
 
-```bash
-.venv/bin/python -m sqlite3 datos/flota.db \
-  "SELECT * FROM temperatura ORDER BY id DESC LIMIT 5;"
-```
-
-Si está instalado el cliente `sqlite3`, también sirve:
-
-```bash
-sqlite3 datos/flota.db "SELECT * FROM temperatura ORDER BY id DESC LIMIT 5;"
-```
-
-## Detener todo
-
-```bash
-# Ctrl+C en cada proceso Python y luego:
-docker compose down
-```
-
-## Notas
-
-- El broker Mosquitto usa `allow_anonymous true` para simplificar la práctica.
-- La configuración se monta en solo lectura para evitar que el contenedor
-  cambie los permisos del archivo en el host.
-- RabbitMQ usa un volumen nombrado (`rabbitmq_data`) para conservar colas y
-  mensajes entre reinicios.
-- Si el puerto `1883` está ocupado, detener el servicio local de Mosquitto o
-  cambiar el mapeo en `docker-compose.yml`.
+En una copia temporal con puertos y contenedores aislados se ejecutó una ronda:
+se registraron 3 lecturas de cada tipo y al menos una alerta local y una alerta
+procesada. Los valores aleatorios y el número de alertas pueden variar.
