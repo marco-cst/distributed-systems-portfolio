@@ -52,19 +52,25 @@ artefactos del informe (CSV, JSON, PNG y textos).
 
 ## 4. Ejecución
 
+Primero complete el [despliegue del APE 11](../../../../README.md#requisitos-y-despliegue-integrado),
+cree la cuenta ADMIN inicial y asegúrese de disponer de un producto en el
+catálogo. Los siguientes comandos parten de la raíz del **portafolio**:
+
 ```bash
-cd tools/metricas-kds
+cd ape11/ape11/kds-microservicios/tools/metricas-kds
 
 KDS_ADMIN_EMAIL=admin@kds.local \
 KDS_ADMIN_PASSWORD='****' \
 KDS_NUM_PRUEBAS=20 \
-./run.sh
+bash run.sh
 ```
 
-Alternativa sin el script:
+Sustituya el correo y la contraseña de ejemplo por su cuenta local real. El
+script compila con el wrapper de Maven; requiere JDK 21+ y acceso a Internet
+para descargar las dependencias. No escriba esas credenciales en archivos que
+vaya a publicar. Las alternativas siguientes parten de esta misma carpeta:
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
 KDS_ADMIN_EMAIL=... KDS_ADMIN_PASSWORD=... KDS_NUM_PRUEBAS=20 \
 ./mvnw compile exec:java
 ```
@@ -75,6 +81,10 @@ O empaquetando el jar:
 ./mvnw -DskipTests package
 java -jar target/metricas-kds.jar
 ```
+
+Para ejecutar el JAR, exporte previamente `KDS_ADMIN_EMAIL` y
+`KDS_ADMIN_PASSWORD` en esa terminal. `JAVA_HOME`, si lo configura, debe
+apuntar a la instalación de su JDK y no a una ruta específica del autor.
 
 ## 5. Validaciones previas
 

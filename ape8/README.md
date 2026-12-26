@@ -14,7 +14,15 @@ direcciones loopback `127.0.0.1`, `.2` y `.3`. Los puertos TCP 5001/5002 y UDP
 por defecto**: no modifican la hora del equipo. `--aplicar-reloj` cambia el reloj
 real y requiere permisos; úselo solo en máquinas de laboratorio autorizadas.
 
-Todos los comandos siguientes se ejecutan desde `ape8/ape8_`.
+No necesita dependencias externas ni compilación previa. En **cada terminal
+nueva**, desde la raíz del portafolio, ejecute primero:
+
+```bash
+cd ape8/ape8_
+```
+
+Todos los comandos de los algoritmos que siguen parten de esa carpeta. Detenga
+servidores y participantes con `Ctrl+C`; en los nodos con menú use `0` para salir.
 
 ## Cristian
 

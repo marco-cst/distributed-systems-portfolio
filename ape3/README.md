@@ -3,7 +3,12 @@
 [← Volver al portafolio](../README.md) · [Informe PDF](Ape3_C_Marco.pdf) · [Proyecto](APE_03_Sistemas_Distribuidos/)
 
 Trabajo colaborativo sobre semáforos, exclusión mutua y coordinación de tareas.
-Cada ejercicio tiene sus propios requisitos y guía:
+
+## Guías de compilación y ejecución
+
+Cada ejercicio tiene su propio README con requisitos, comandos desde la raíz
+del repositorio, compilación, arranque y verificación. **Son aplicaciones
+independientes**; no es necesario iniciarlas todas a la vez.
 
 | Ejercicio | Problema | Guía |
 |:---:|---|---|
@@ -18,6 +23,13 @@ Cada ejercicio tiene sus propios requisitos y guía:
 Según el ejercicio se requieren Java/JDK, Maven o Gradle, Node.js/npm, Python o
 Docker. Ejecute cada comando desde la carpeta que indica su guía; varios
 backends comparten el puerto 8080. Por ejemplo:
+
+- Ejercicios 1, 3 y 5: JDK 17 o superior; ejercicio 2: JDK 21 o superior.
+- Ejercicio 4: Gradle exige JDK **17**; como alternativa use Docker, que lo incluye.
+- Para las interfaces React se recomienda Node.js 22 LTS con npm. Las guías
+  usan `npm ci` para respetar el `package-lock.json` incluido.
+- Los proyectos Maven requieren Maven; los wrappers de Gradle se incluyen en
+  el puente. No necesita una base de datos ni instalar Spring Boot por separado.
 
 ```bash
 cd ape3/APE_03_Sistemas_Distribuidos/ejercicio1/backend

@@ -8,7 +8,8 @@ escenario de la guía, un caso configurable y una comparación de tamaños.
 
 ## Ejecución local
 
-Se necesita un JDK con `javac` y `java`. Desde la raíz del repositorio:
+Se recomienda JDK 17 o superior con `javac` y `java` (no basta con un JRE).
+No requiere Maven ni librerías adicionales. Desde la raíz del repositorio:
 
 ```bash
 cd ape10/ape10

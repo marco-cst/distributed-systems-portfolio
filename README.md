@@ -23,6 +23,62 @@ desarrollados en equipo; sus integrantes constan en los informes respectivos.
 | 10 | Elección de coordinador con Bully | [Simulador y guía](ape10/README.md) |
 | 11 | Tolerancia a fallas bizantinas | [KDS, consenso y guía](ape11/README.md) |
 
+## Clonar y preparar el entorno
+
+```bash
+git clone https://github.com/marco-cst/distributed-systems-portfolio.git
+cd distributed-systems-portfolio
+```
+
+Esta carpeta es la **raíz del repositorio**. Abra cada terminal nueva en ella
+antes de copiar los comandos que comienzan con `cd ape...`. No se necesitan
+submódulos: el código de las actividades está incluido. Se requiere conexión a
+Internet para descargar dependencias e imágenes en la primera compilación.
+
+Las instrucciones usan Bash en **Linux o WSL2**. Para los APE con Python y
+paquetes externos se crea un entorno virtual nuevo: no se reutiliza uno del
+autor. Según la actividad, instale y compruebe únicamente las herramientas que
+necesite:
+
+| Herramienta | Comprobación | Actividades |
+|---|---|---|
+| Python 3.10+ con `venv` y pip | `python3 --version` | 02, 04, 05, 06, 08, 09; 03, ejercicio 3 sin Docker |
+| JDK 21+ (incluye `javac`) y Maven 3.9+ | `java -version`, `javac -version`, `mvn -version` | Java sin Docker; el puente del APE 03 exige **JDK 17** específicamente |
+| Node.js 22 LTS y npm | `node --version`, `npm --version` | Interfaces React sin Docker |
+| Docker con Compose v2.20+ | `docker info`, `docker compose version` | 05 y 06; despliegue integrado de 11; alternativas de 03 y 10 |
+| curl | `curl --version` | Comprobaciones de las API REST |
+
+En Debian/Ubuntu, Python puede necesitar los paquetes `python3-venv` y
+`python3-pip` para crear el entorno. Si Maven usa otro Java, configure `JAVA_HOME`
+con la ruta de su JDK y compruebe `mvn -version`. Gradle se descarga mediante el
+wrapper incluido: no hace falta instalarlo globalmente. En WSL2 configure la
+integración de Docker Desktop o un motor Docker accesible desde WSL.
+
+Si `docker info` no responde, inicie el motor y revise los permisos de su
+usuario antes de seguir. Si un puerto está ocupado, no detenga procesos ajenos:
+libérelo de forma acordada o siga la variante de puertos de la guía. Si un
+comando de instalación o compilación falla, resuelva ese error antes de arrancar
+el siguiente componente; una página abierta no demuestra que su API esté lista.
+
+## Accesos directos a compilación y ejecución
+
+No es necesario buscar dentro del código: estas son las guías operativas.
+Los programas Python no necesitan compilación previa; sus guías indican cómo
+instalar dependencias y arrancarlos. Docker compila los proyectos dentro de las
+imágenes cuando se utiliza `--build`.
+
+| APE con código | Instrucciones completas |
+|:---:|---|
+| 02 | [Cliente y servidor por archivos](ape2/README.md#ejecución) |
+| 03 | [Índice de los cinco ejercicios](ape3/README.md#guías-de-compilación-y-ejecución) |
+| 04 | [Preparación y cuatro terminales IPC/TCP](ape4/ape4/README.md#demostración-local-sin-servidor-de-ia) |
+| 05 | [Dependencias, brokers, suscriptores y emisor](ape5/APE5/README.md#requisitos-y-preparación) |
+| 06 | [Brokers, compilación Java y flujo completo](ape6/README.md#compilación-y-ejecución) |
+| 08 | [Los cuatro algoritmos de relojes](ape8/README.md#requisitos-y-seguridad) |
+| 09 | [Menú y ejecución directa de los tres algoritmos](ape9/README.md#ejecutar) |
+| 10 | [Compilar y ejecutar Java](ape10/README.md#ejecución-local) · [Docker](ape10/ape10/README-DOCKER.md) |
+| 11 | [Configuración y despliegue integrado](ape11/README.md#requisitos-y-despliegue-integrado) · [Guía de las rondas](ape11/ape11/kds-microservicios/README_2.md) |
+
 ## Cómo revisar el portafolio
 
 1. Abra la actividad deseada en el índice: cada README enlaza su informe PDF.

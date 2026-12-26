@@ -14,9 +14,10 @@ Saldo final esperado: **$650**. Con `ReentrantLock` siempre se obtiene; sin él,
 
 ## Requisitos
 
-- Java 21
+- JDK 21 o superior (con `javac`)
 - Maven 3.9 o superior
-- Node.js 18 o superior (con npm)
+- Node.js 22 LTS (con npm)
+- Puertos 8080 y 5173 libres; conexión para descargar dependencias.
 
 ## Estructura
 
@@ -41,11 +42,15 @@ cajero-concurrencia/
 
 ## Cómo ejecutar
 
+Cada bloque parte de la **raíz del portafolio**, en una terminal nueva. La
+compilación Maven incluye las dependencias Java y `npm ci` respeta el lockfile.
+
 **1. Backend** (terminal 1):
 
 ```bash
-cd backend
-mvn spring-boot:run
+cd ape3/APE_03_Sistemas_Distribuidos/ejercicio2/backend
+mvn clean package
+java -jar target/cajero-service-1.0.0.jar
 ```
 
 Queda escuchando en http://localhost:8080.
@@ -53,13 +58,17 @@ Queda escuchando en http://localhost:8080.
 **2. Frontend** (terminal 2):
 
 ```bash
-cd frontend
-npm install
-npm run dev
+cd ape3/APE_03_Sistemas_Distribuidos/ejercicio2/frontend
+npm ci
+npm run build
+npm run dev -- --host 127.0.0.1 --strictPort
 ```
 
 Abre http://localhost:5173. Vite reenvía las llamadas `/api` al backend (ver `vite.config.js`), por eso no hace
 falta configurar nada más.
+
+`npm run build` comprueba la compilación; la demostración utiliza Vite para
+mantener ese proxy de la API. Detenga ambos procesos con `Ctrl+C`.
 
 ## API REST
 

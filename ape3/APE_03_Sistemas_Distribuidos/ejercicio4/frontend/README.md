@@ -1,5 +1,9 @@
 # React + Vite
 
+> Para compilar y ejecutar la aplicación real (frontend y API), consulte la
+> [guía del puente](../README.md). El texto siguiente describe únicamente la
+> plantilla React/Vite utilizada como base.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

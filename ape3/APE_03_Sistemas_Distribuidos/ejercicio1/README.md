@@ -2,19 +2,38 @@
 
 Spring Boot 3 (Java 17) + React (Vite).
 
-## Ejecutar
+## Requisitos
+
+JDK 17 o superior, Maven 3.9+, Node.js 22 LTS y npm. Los puertos 8080 y 5173
+deben estar libres. Los siguientes comandos parten de la **raíz del portafolio**,
+en terminales independientes. Maven y npm descargan las dependencias.
+
+## Compilar y ejecutar
+
 ```bash
 # Terminal 1 - backend (puerto 8080)
-cd backend && mvn spring-boot:run
-
-# Terminal 2 - frontend (puerto 5173)
-cd frontend && npm install && npm run dev
+cd ape3/APE_03_Sistemas_Distribuidos/ejercicio1/backend
+mvn clean package
+java -jar target/parking-1.0.0.jar
 ```
-Abrir http://localhost:5173
+
+```bash
+# Terminal 2 - frontend (puerto 5173)
+cd ape3/APE_03_Sistemas_Distribuidos/ejercicio1/frontend
+npm ci
+npm run build
+npm run dev -- --host 127.0.0.1 --strictPort
+```
+
+Abra <http://localhost:5173>. `npm run build` comprueba la compilación; para
+esta demostración se usa el servidor Vite, que reenvía `/api` al backend.
+Inicie la simulación y compruebe que nunca haya más vehículos dentro que la
+capacidad configurada. Detenga ambos procesos con `Ctrl+C`.
 
 ## Pruebas (criterio de verificación: nunca más de 4 dentro)
 ```bash
-cd backend && mvn test
+cd ape3/APE_03_Sistemas_Distribuidos/ejercicio1/backend
+mvn test
 ```
 
 ## Estructura

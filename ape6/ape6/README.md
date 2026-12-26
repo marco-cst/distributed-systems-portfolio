@@ -1,5 +1,9 @@
 # Monitoreo de Flota Logística con MQTT, RabbitMQ y Spring Boot
 
+> **Primera ejecución desde un clon:** siga la
+> [guía completa y ordenada del APE 06](../README.md#compilación-y-ejecución).
+> Incluye las rutas desde la raíz, compilación del JAR, cuatro terminales y cierre.
+
 **Asignatura:** Sistemas Distribuidos – 6to ciclo, Carrera de Computación (FEIRNNR, UNL)
 **Docente:** José O. Guamán Q.
 **Prácticas:** Nro. 5 (Parte 1: capa IoT) y Nro. 6 (Parte 2: microservicios)
@@ -80,13 +84,17 @@ export RABBITMQ_PORT=15678 RABBITMQ_MGMT_PORT=15682
 
 Con esos valores, inicie Spring Boot indicando el puerto AMQP alternativo:
 `mvn spring-boot:run -Dspring-boot.run.arguments=--spring.rabbitmq.port=15678`.
+Si utiliza el JAR de la guía principal, el equivalente en la carpeta del backend
+es `java -jar target/fleet-monitor-0.0.1-SNAPSHOT.jar --spring.rabbitmq.port=15678`.
 Los ejemplos de abajo usan los puertos predeterminados. Los datos SQLite pueden
 guardarse en otra ruta con `FLOTA_DB` en el suscriptor.
 
 ### Parte 1: capa IoT
 
+Este bloque parte de la raíz del **portafolio**, no de la carpeta del README:
+
 ```bash
-cd parte1-iot
+cd ape6/ape6/parte1-iot
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 docker compose up -d --wait --wait-timeout 90  # espera a Mosquitto y RabbitMQ
@@ -106,9 +114,13 @@ Para forzar alertas: `.venv/bin/python prueba_alertas.py`.
 
 ### Parte 2: microservicios Spring Boot
 
+Desde otra terminal nueva en la raíz del portafolio; arranque la API antes de
+publicar telemetría. No use esta ruta relativa desde `parte1-iot/`:
+
 ```bash
-cd parte2-springboot/fleet-monitor
-mvn spring-boot:run
+cd ape6/ape6/parte2-springboot/fleet-monitor
+mvn clean package
+java -jar target/fleet-monitor-0.0.1-SNAPSHOT.jar
 ```
 
 ### API REST (puerto 8080)

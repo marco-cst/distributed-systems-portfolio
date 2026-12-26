@@ -26,6 +26,9 @@ la regla local ante errores o respuestas inválidas.
 - Ollama es **opcional**: la práctica original utilizó un servidor de IA del
   laboratorio universitario; su disponibilidad y credenciales no se incluyen.
 
+Los comandos usan Bash en Linux/WSL2. No necesita compilar los scripts Python;
+la preparación instala todas las dependencias en un entorno virtual nuevo.
+
 ## Demostración local sin servidor de IA
 
 Desde la raíz del repositorio prepare el entorno:
@@ -37,6 +40,10 @@ python3 -m venv .venv
 ```
 
 En cuatro terminales, todas situadas en `ape4/ape4`:
+
+En cada terminal nueva, partiendo de la raíz del portafolio, ejecute primero
+`cd ape4/ape4`. Inicie los dos trabajadores antes del gateway y deje `main.py`
+para el final.
 
 ```bash
 # Terminal 1

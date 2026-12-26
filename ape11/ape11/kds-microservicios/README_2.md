@@ -1,5 +1,10 @@
 # APE11 · Tolerancia a fallas bizantinas — Guía de ejecución y documentación
 
+> Empiece por la [preparación desde un clon nuevo](../../README.md#requisitos-y-despliegue-integrado).
+> Esta guía amplía las rondas y los paneles una vez desplegado el KDS. Los
+> comandos `cd ms-coordinador` que siguen parten de la carpeta
+> `ape11/ape11/kds-microservicios`, no de la raíz del portafolio.
+
 Este es el **segundo README de la raíz del repositorio**. Mientras el
 [`README.md`](README.md) describe el KDS completo (microservicios, autenticación,
 Gateway y métricas), este documento se concentra en el trabajo de la **Práctica
@@ -93,15 +98,9 @@ Cuando P4 vuelve, la siguiente comprobación vuelve a elegirlo.
 - Opcional: Chrome/Chromium headless para regenerar capturas
 - Opcional: Python 3 con Pillow para recortar las capturas
 
-El `pom.xml` declara Java 21. En esta máquina las pruebas locales se ejecutaron
-con JDK 23:
-
-```bash
-export JAVA_HOME=/usr/lib/jvm/jdk-23.0.2-oracle-x64
-```
-
-Docker usa `eclipse-temurin:21`, así que el contenedor no depende de ese JDK
-local.
+El `pom.xml` declara Java 21. Si usa las pruebas locales, configure `JAVA_HOME`
+con la ruta de su propio JDK y compruebe `java -version`. Docker usa imágenes
+con JDK/JRE 21, de modo que no depende de una instalación Java en el host.
 
 ---
 
@@ -110,17 +109,21 @@ local.
 ### 4.1. Preparar el entorno
 
 ```bash
-cd kds-microservicios
-cp .env.example .env
+# Desde la raíz del portafolio
+cd ape11/ape11/kds-microservicios
+cp -n .env.example .env
 ```
 
-El archivo `.env.example` ya trae valores de desarrollo. No se debe usar como
-configuración de producción.
+El archivo `.env.example` ya trae valores de desarrollo. Revise los secretos y
+configure la cuenta ADMIN inicial como indica la
+[guía principal del APE 11](../../README.md#requisitos-y-despliegue-integrado).
+No se debe usar como configuración de producción. Los comandos restantes de
+esta sección parten de `ape11/ape11/kds-microservicios`.
 
 ### 4.2. Levantar todo el KDS
 
 ```bash
-docker compose -f compose.integration.yaml up --build -d
+docker compose -f compose.integration.yaml up --build -d --wait --wait-timeout 240
 ```
 
 Esto construye y arranca Menú, Pedidos, Cocina, Gateway, RabbitMQ, las bases de

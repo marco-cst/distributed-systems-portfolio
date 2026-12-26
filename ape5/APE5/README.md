@@ -25,13 +25,17 @@ Desde la raíz del repositorio:
 cd ape5/APE5
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-docker compose up -d
+docker compose up -d --wait --wait-timeout 90
 docker compose ps
 ```
 
 RabbitMQ Management está en <http://localhost:15672> con las credenciales de
 prueba `flota` / `flota123` definidas en el Compose. Mosquitto permite acceso
 anónimo: use esta configuración únicamente en un entorno de laboratorio.
+
+Espere a que `docker compose ps` indique los dos brokers saludables antes de
+iniciar Python. En un clon nuevo no existe `.venv`: los comandos anteriores la
+crean e instalan todas las dependencias. No se necesita compilar los scripts.
 
 ## Ejecución
 

@@ -1,4 +1,14 @@
 # Práctica N.º 3: Sincronización de Procesos
+
+## Compilar y ejecutar
+
+Consulte el [índice visible del APE 03](../README.md#guías-de-compilación-y-ejecución)
+o abra directamente la guía de cada aplicación:
+[estacionamiento](ejercicio1/README.md), [cajero](ejercicio2/README.md),
+[fábrica](ejercicio3/README.md), [puente](ejercicio4/README.md) y
+[centro de impresión](ejercicio5/README.md). Cada guía indica los requisitos y
+las carpetas exactas desde un clon del portafolio.
+
 ## Integrantes
 
 - Marco Castillo

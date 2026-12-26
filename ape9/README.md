@@ -12,7 +12,8 @@ Tres simulaciones con procesos independientes y colas de mensajes:
 
 ## Ejecutar
 
-Se necesita Python 3.8 o posterior, sin dependencias externas. Desde la raíz:
+Se necesita Python 3.8 o posterior, sin dependencias externas ni compilación
+previa. Desde la raíz del portafolio:
 
 ```bash
 cd ape9
@@ -36,6 +37,8 @@ permiten variar la prueba. La salida informa accesos por nodo y solapamientos
 observados; el resultado esperado es cero solapamientos.
 
 ## Pruebas y limitaciones
+
+Desde la carpeta `ape9` del paso anterior:
 
 ```bash
 python3 -m unittest -v test_algoritmos_exclusion

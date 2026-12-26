@@ -10,6 +10,7 @@ archivo para coordinar el acceso. Es una simulación del canal, no una conexión
 
 Python 3 en Linux o WSL: el código utiliza `fcntl`, que no está disponible de
 forma nativa en Windows. No necesita paquetes externos.
+Los scripts se ejecutan directamente, sin compilación previa.
 
 ## Ejecución
 

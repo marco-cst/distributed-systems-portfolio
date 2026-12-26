@@ -3,6 +3,12 @@
 Distributed Kitchen Display System built with Java, Spring Boot, RabbitMQ,
 WebSockets, PostgreSQL and Docker.
 
+> **Primera ejecución desde el portafolio:** siga la
+> [guía visible del APE 11](../../README.md#requisitos-y-despliegue-integrado)
+> para preparar `.env`, compilar y arrancar Docker, verificar los nodos y detener
+> el sistema. Para la actividad de consenso use la
+> [guía de las cuatro fases](README_2.md).
+
 ## Entorno de integración disponible
 
 El entorno compartido levanta `ms-menu`, `ms-pedidos`, `ms-display-cocina`,
@@ -11,8 +17,11 @@ El entorno compartido levanta `ms-menu`, `ms-pedidos`, `ms-display-cocina`,
 por sus respectivos responsables.
 
 ```bash
-cp .env.example .env
-docker compose -f compose.integration.yaml up --build -d
+# Desde la raíz del portafolio
+cd ape11/ape11/kds-microservicios
+cp -n .env.example .env
+# Revise .env y configure ADMIN_EMAIL y ADMIN_PASSWORD antes del primer arranque.
+docker compose -f compose.integration.yaml up --build -d --wait --wait-timeout 240
 ```
 
 - Frontend Menu: <http://localhost:5174>
@@ -152,10 +161,10 @@ artefactos del informe (CSV, JSON, gráficas PNG y textos). **No es un
 microservicio**: no se despliega con Docker Compose ni se añade al Gateway.
 
 ```bash
+# Desde ape11/ape11/kds-microservicios
 cd tools/metricas-kds
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
 KDS_ADMIN_EMAIL=... KDS_ADMIN_PASSWORD=... KDS_NUM_PRUEBAS=20 \
-./run.sh
+bash run.sh
 ```
 
 Los resultados se escriben en `tools/metricas-kds/resultados/`. Detalles en
