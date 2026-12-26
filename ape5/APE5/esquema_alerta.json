@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flota.local/esquema_alerta.json",
+  "title": "Alerta de cadena de frío",
+  "description": "Mensaje que publica el puente MQTT-AMQP cuando la temperatura supera el umbral.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "alert_id",
+    "vehicle_id",
+    "region",
+    "sensor",
+    "timestamp",
+    "temperature",
+    "threshold",
+    "severity",
+    "message",
+    "source"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "alert_id": {"type": "string", "minLength": 1},
+    "vehicle_id": {"type": "string", "pattern": "^VH-[0-9]{3}$"},
+    "region": {"type": "string", "enum": ["guayaquil", "quito", "cuenca"]},
+    "sensor": {"type": "string", "const": "temperatura"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "temperature": {"type": "number"},
+    "threshold": {"type": "number"},
+    "severity": {"type": "string", "enum": ["ADVERTENCIA", "CRITICA"]},
+    "message": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "const": "mqtt-bridge"}
+  }
+}

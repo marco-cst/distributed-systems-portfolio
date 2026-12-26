@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flota.local/esquema_telemetria.json",
+  "title": "Telemetría de flota logística",
+  "description": "Contrato JSON para las lecturas publicadas por los vehículos en MQTT.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "vehicle_id",
+    "region",
+    "sensor",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "vehicle_id": {
+      "type": "string",
+      "pattern": "^VH-[0-9]{3}$",
+      "examples": ["VH-001", "VH-002", "VH-003"]
+    },
+    "region": {
+      "type": "string",
+      "enum": ["guayaquil", "quito", "cuenca"]
+    },
+    "sensor": {
+      "type": "string",
+      "enum": ["gps", "temperatura", "combustible"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"sensor": {"const": "gps"}}
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lat", "lng", "speed"],
+            "properties": {
+              "lat": {"type": "number", "minimum": -90, "maximum": 90},
+              "lng": {"type": "number", "minimum": -180, "maximum": 180},
+              "speed": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"sensor": {"const": "temperatura"}}
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["temperature", "unit"],
+            "properties": {
+              "temperature": {"type": "number"},
+              "unit": {"type": "string", "const": "celsius"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"sensor": {"const": "combustible"}}
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fuel_level", "unit"],
+            "properties": {
+              "fuel_level": {"type": "number", "minimum": 0, "maximum": 100},
+              "unit": {"type": "string", "const": "percent"}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

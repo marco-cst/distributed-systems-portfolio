@@ -1,0 +1,4 @@
+[2026-10-30T08:12:02-05:00] Base de datos inicializada.
+Regla de negocio: alertar si temperatura > 5.0 °C
+[2026-10-30T08:12:02-05:00] Consumiendo cola flota.alertas.procesamiento
+[2026-10-30T08:12:11-05:00] Mensaje inválido; se envía a fallidas: Additional properties are not allowed ('alerta' was unexpected)

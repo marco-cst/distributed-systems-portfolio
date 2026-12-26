@@ -1,0 +1,3 @@
+[2026-10-30T08:12:02-05:00] Conectado a RabbitMQ; topología declarada.
+[2026-10-30T08:12:02-05:00] Puente MQTT-AMQP en ejecución.
+[2026-10-30T08:12:02-05:00] Conectado a Mosquitto; suscribiendo a flota/+/+/temperatura
