@@ -104,8 +104,3 @@ del APE 10; y las pruebas unitarias y la API del coordinador del APE 11 con
 nodos TCP simulados. Las pruebas parciales no sustituyen una demostración
 completa de todos los componentes.
 Los requisitos y verificaciones pendientes se describen en cada actividad.
-
-La [rúbrica y lista de verificación](contexto_eportafolio_apes.md) indican que
-**el repositorio debe ser público** y que se comprobará la ejecución de un APE
-seleccionado. Antes de la entrega deben publicarse los cambios revisados y
-confirmarse tanto la visibilidad como la ausencia de secretos en el historial.
